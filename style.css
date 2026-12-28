@@ -352,3 +352,5 @@ dialog .close{position:absolute;right:19px;top:17px;color:var(--body);background
   .worldRow.haspic{column-gap:10px}
   .worldHead .refresh span{display:none}
 }
+
+.addFeed{display:none}
