@@ -8,10 +8,25 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: zhiliu-pages
+  group: zhiliu-trigger
   cancel-in-progress: false
 jobs:
+  # This project's Pages environment accepts deployments only from gh-pages.
+  # The publisher on that branch checks out main and uses the normal Pages artifact flow.
+  publish:
+    if: github.repository == 'IdrisDixon/zhiliu'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      actions: write
+    steps:
+      - name: Start publisher on gh-pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/actions/workflows/pages.yml/dispatches" -f ref=gh-pages
+  # New installations can select GitHub Actions as the Pages source in Settings.
   build:
+    if: github.repository != 'IdrisDixon/zhiliu'
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
