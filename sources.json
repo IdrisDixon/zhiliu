@@ -1,0 +1,212 @@
+{
+  "cctv": {
+    "name": "央视网",
+    "site": "https://news.cctv.com/",
+    "type": "cctv",
+    "feeds": {
+      "国内": "https://news.cctv.com/2019/07/gaiban/cmsdatainterface/page/china_1.jsonp",
+      "国际": "https://news.cctv.com/2019/07/gaiban/cmsdatainterface/page/world_1.jsonp",
+      "财经": "https://news.cctv.com/2019/07/gaiban/cmsdatainterface/page/economy_1.jsonp",
+      "科技": "https://news.cctv.com/2019/07/gaiban/cmsdatainterface/page/tech_1.jsonp",
+      "社会": "https://news.cctv.com/2019/07/gaiban/cmsdatainterface/page/society_1.jsonp"
+    }
+  },
+  "cns": {
+    "name": "中国新闻网",
+    "site": "https://www.chinanews.com.cn/rss/",
+    "feeds": {
+      "国内": "https://www.chinanews.com.cn/rss/china.xml",
+      "国际": "https://www.chinanews.com.cn/rss/world.xml",
+      "财经": "https://www.chinanews.com.cn/rss/finance.xml",
+      "体育": "https://www.chinanews.com.cn/rss/sports.xml",
+      "文化": "https://www.chinanews.com.cn/rss/culture.xml",
+      "社会": "https://www.chinanews.com.cn/rss/society.xml"
+    }
+  },
+  "it": {
+    "name": "IT之家",
+    "site": "https://www.ithome.com/",
+    "feeds": {
+      "科技": "https://www.ithome.com/rss/"
+    }
+  },
+  "un": {
+    "name": "联合国新闻",
+    "site": "https://news.un.org/zh/",
+    "feeds": {
+      "国际": "https://news.un.org/feed/subscribe/zh/news/all/rss.xml"
+    },
+    "global": true
+  },
+  "bbc": {
+    "name": "BBC 中文",
+    "site": "https://www.bbc.com/zhongwen",
+    "feeds": {
+      "国际": "https://feeds.bbci.co.uk/zhongwen/simp/rss.xml"
+    },
+    "global": true
+  },
+  "ifanr": {
+    "name": "爱范儿",
+    "site": "https://www.ifanr.com/",
+    "feeds": {
+      "科技": "https://www.ifanr.com/feed"
+    }
+  },
+  "huxiu": {
+    "name": "虎嗅",
+    "site": "https://www.huxiu.com/",
+    "feeds": {
+      "商业": "https://www.huxiu.com/rss/0.xml"
+    }
+  },
+  "tmt": {
+    "name": "钛媒体",
+    "site": "https://www.tmtpost.com/",
+    "feeds": {
+      "商业": "https://www.tmtpost.com/rss.xml"
+    }
+  },
+  "sspai": {
+    "name": "少数派",
+    "site": "https://sspai.com/",
+    "feeds": {
+      "科技": "https://sspai.com/feed"
+    }
+  },
+  "solidot": {
+    "name": "Solidot",
+    "site": "https://www.solidot.org/",
+    "feeds": {
+      "科技": "https://www.solidot.org/index.rss"
+    }
+  },
+  "reuters": {
+    "name": "路透社",
+    "site": "https://www.reuters.com/",
+    "type": "world",
+    "feeds": {
+      "国际": "https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml&category=6311"
+    }
+  },
+  "ap": {
+    "name": "美联社",
+    "site": "https://apnews.com/",
+    "type": "world",
+    "feeds": {
+      "国际": "https://www.pbs.org/newshour/feeds/rss/world"
+    }
+  },
+  "bbcworld": {
+    "name": "BBC News",
+    "site": "https://www.bbc.com/",
+    "type": "world",
+    "feeds": {
+      "国际": "https://feeds.bbci.co.uk/news/world/rss.xml"
+    }
+  },
+  "cnn": {
+    "name": "CNN",
+    "site": "https://www.cnn.com/",
+    "type": "world",
+    "feeds": {
+      "国际": "https://www.cnn.com/sitemap/news.xml"
+    }
+  },
+  "npr": {
+    "name": "NPR",
+    "site": "https://www.npr.org/",
+    "type": "world",
+    "feeds": {
+      "国际": "https://feeds.npr.org/1004/rss.xml"
+    }
+  },
+  "dw": {
+    "name": "德国之声",
+    "site": "https://www.dw.com/zh/",
+    "type": "world",
+    "feeds": {
+      "国际": "https://rss.dw.com/rdf/rss-chi-all"
+    }
+  },
+  "france24": {
+    "name": "France 24",
+    "site": "https://www.france24.com/en/",
+    "type": "world",
+    "feeds": {
+      "国际": "https://www.france24.com/en/rss"
+    }
+  },
+  "nhk": {
+    "name": "NHK",
+    "site": "https://www3.nhk.or.jp/nhkworld/zh/news/",
+    "type": "world",
+    "feeds": {
+      "国际": "https://www3.nhk.or.jp/nhkworld/data/zh/news/all.json"
+    }
+  },
+  "kyodo": {
+    "name": "共同社",
+    "site": "https://china.kyodonews.net/",
+    "type": "world",
+    "feeds": {
+      "国际": "https://china.kyodonews.net/list/feed/rss4news"
+    }
+  },
+  "yonhap": {
+    "name": "韩联社",
+    "site": "https://cn.yna.co.kr/",
+    "type": "world",
+    "feeds": {
+      "国际": "https://cn.yna.co.kr/RSS/news.xml"
+    }
+  },
+  "verge": {
+    "name": "The Verge",
+    "site": "https://www.theverge.com/",
+    "type": "world",
+    "feeds": {
+      "科技": "https://www.theverge.com/rss/index.xml"
+    }
+  },
+  "tc": {
+    "name": "TechCrunch",
+    "site": "https://techcrunch.com/",
+    "type": "world",
+    "feeds": {
+      "科技": "https://techcrunch.com/feed/"
+    }
+  },
+  "cnbc": {
+    "name": "CNBC",
+    "site": "https://www.cnbc.com/",
+    "type": "world",
+    "feeds": {
+      "财经": "https://www.cnbc.com/id/100003114/device/rss/rss.html"
+    }
+  },
+  "ft": {
+    "name": "金融时报",
+    "site": "https://www.ft.com/",
+    "type": "world",
+    "feeds": {
+      "财经": "https://www.ft.com/world?format=rss"
+    }
+  },
+  "hn": {
+    "name": "Hacker News",
+    "site": "https://news.ycombinator.com/",
+    "type": "world",
+    "feeds": {
+      "科技": "https://hnrss.org/frontpage"
+    }
+  },
+  "ph": {
+    "name": "Product Hunt",
+    "site": "https://www.producthunt.com/",
+    "type": "world",
+    "feeds": {
+      "科技": "https://www.producthunt.com/feed"
+    }
+  }
+}

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="./mark.svg">
+  <link rel="stylesheet" href="./style.css">
+  <title>知流</title>
+  <script defer src="./places.js"></script>
+  <script defer src="./world.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <header class="site">
+    <div class="bound mast">
+      <a href="#home" class="logo" aria-label="知流首页"><img src="./mark.svg" alt="">知流</a>
+      <nav aria-label="主导航">
+        <a href="#home">首页</a>
+        <a href="#world">全球新闻</a>
+        <a href="#brief">每日简报</a>
+        <a href="#saved">我的收藏</a>
+      </nav>
+      <div class="tools">
+        <label class="search"><span data-icon="search"></span><input autocomplete="off" id="query" type="search" placeholder="搜索新闻" aria-label="搜索新闻"><kbd>/</kbd></label>
+        <button type="button" id="manage" aria-label="管理订阅源" title="管理订阅源"><span data-icon="rss"></span><span>订阅源</span></button>
+        <button type="button" class="square" id="theme" aria-label="切换夜间模式"></button>
+      </div>
+    </div>
+  </header>
+  <main class="bound" id="main"><p class="empty">正在读取新闻…</p></main>
+  <dialog id="modal" aria-label="详情"></dialog>
+  <div role="status" aria-live="polite" id="toast" hidden></div>
+  <button class="square" id="top" title="返回顶部" aria-label="返回顶部" hidden><span data-icon="up"></span></button>
+</body>
+</html>
