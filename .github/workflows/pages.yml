@@ -27,7 +27,12 @@ jobs:
         with:
           path: .models
           key: zhiliu-opus-433e7c4f034d87fb
-      - run: python3 translate.py
+      - name: Prepare verified translation model
+        run: |
+          if ! python3 translate.py; then
+            echo "::warning::Translation model unavailable. Keeping existing translations and refreshing Chinese sources."
+            echo "ZHILIU_NO_MODEL=1" >> "$GITHUB_ENV"
+          fi
       - uses: actions/cache@v5
         with:
           path: .pages-cache

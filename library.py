@@ -61,7 +61,7 @@ def explain(exc):
         return '连接超时'
     if isinstance(exc, OSError):
         return '网络连接失败'
-    if str(exc) in ('无近 30 天有效条目', '订阅源超过 5 MB','无近期新闻','语言包校验失败'):
+    if str(exc) in ('无近 30 天有效条目', '订阅源超过 5 MB','无近期新闻','语言包校验失败','语言包不可用'):
         return str(exc)
     return '订阅格式异常'
 

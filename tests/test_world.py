@@ -1,4 +1,8 @@
+import io
 import json
+from pathlib import Path
+import zipfile
+import hashlib
 import tempfile
 import time
 import unittest
@@ -75,6 +79,22 @@ class Publishers(unittest.TestCase):
 
 
 class Translation(unittest.TestCase):
+    def test_download_checks_each_mirror_before_extraction(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder)/'model-fixture'
+            package=io.BytesIO()
+            with zipfile.ZipFile(package,'w') as z:
+                for name in ['sentencepiece.model','model/config.json','model/model.bin','model/shared_vocabulary.json','README.md','metadata.json']:
+                    z.writestr(root.name+'/'+name,'tested')
+            digest=hashlib.sha256(package.getvalue()).hexdigest()
+            package.seek(0)
+            with patch.object(translate,'MODEL',root),patch.object(translate,'SHA',digest),patch(
+                'translate.urllib.request.urlopen',side_effect=[OSError(),io.BytesIO(b'bad hash'),package]) as request:
+                translate.prepare()
+                translate.prepare()
+                self.assertEqual(request.call_count,3)
+            self.assertEqual((root/'model/model.bin').read_text(),'tested')
+
     def test_financial_and_legal_senses(self):
         legal,names=translate.prepare_sentence('France charges a company over export violations')
         self.assertIn('accuses',legal)

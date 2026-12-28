@@ -1,6 +1,7 @@
 """Cached, offline OPUS-MT English to Chinese translation. No API tokens."""
 import hashlib
 import io
+import os
 from pathlib import Path
 import re
 import sqlite3
@@ -12,6 +13,10 @@ ROOT=Path(__file__).resolve().parent
 MODEL=ROOT/'.models'/'translate-en_zh-1_9'
 URL='https://argos-net.com/v1/translate-en_zh-1_9.argosmodel'
 SHA='433e7c4f034d87fbe2353161e05f18646d7999452f801a4e1f0378522b9850ab'
+MIRRORS=(
+    'https://huggingface.co/shethjenil/argostranslate/resolve/dbf229d6675e9ea11aeeb364a8d55fc81418d531/translate-en_zh.argosmodel',
+    'https://huggingface.co/TiberiuCristianLeon/Argostranslate/resolve/0fbbd0e16e6b24c56685217b8a0b3bbffc9775c7/en_zh.argosmodel',
+)
 LOCK=threading.Lock()
 _ENGINE=None
 _VERSION='opus-zh-1.9.5'
@@ -22,10 +27,17 @@ def prepare():
     if all((MODEL/k).is_file() for k in required):
         return
     print('首次使用，正在获取英译中语言包…',flush=True)
-    with urllib.request.urlopen(URL,timeout=120) as response:
-        data=response.read(84_000_000)
-    if hashlib.sha256(data).hexdigest()!=SHA:
-        raise RuntimeError('语言包校验失败')
+    for url in (URL,*MIRRORS):
+        try:
+            with urllib.request.urlopen(url,timeout=65) as response:
+                data=response.read(84_000_000)
+            if hashlib.sha256(data).hexdigest()==SHA:
+                break
+            print('跳过校验值不匹配的语言包',flush=True)
+        except OSError as exc:
+            print('翻译源暂不可用',type(exc).__name__,getattr(exc,'code',''),flush=True)
+    else:
+        raise RuntimeError('语言包不可用')
     with zipfile.ZipFile(io.BytesIO(data)) as z:
         for file in required+['README.md','metadata.json']:
             dst=MODEL/file
@@ -37,6 +49,8 @@ def prepare():
 
 def engine():
     global _ENGINE
+    if os.environ.get('ZHILIU_NO_MODEL')=='1':
+        raise RuntimeError('语言包不可用')
     if _ENGINE is None:
         import ctranslate2 as ct
         import sentencepiece as sp
